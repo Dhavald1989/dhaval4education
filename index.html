@@ -1,0 +1,402 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>Margi no હિસાબ (Mobile)</title>
+<style>
+:root {
+  --primary:#007bff;
+  --primary-dark:#0056b3;
+  --glass: rgba(255,255,255,0.12);
+  --glass-2: rgba(255,255,255,0.06);
+  --muted-border: rgba(255,255,255,0.10);
+}
+html, body {
+  height:100%; margin:0; padding:0;
+  font-family:"Segoe UI", Roboto, "Noto Sans", sans-serif;
+  background:#000; color:#fff;
+}
+body::before {
+  content:''; position:fixed; inset:0;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(6px); z-index:-1;
+}
+.container {
+  max-width:720px; margin:12px auto; padding:14px;
+  border-radius:12px; background:var(--glass);
+  backdrop-filter:blur(8px); box-shadow:0 6px 24px rgba(0,0,0,.45);
+}
+h1 { margin:4px 0 12px; text-align:center; font-size:18px; letter-spacing:0.5px; }
+form { display:flex; flex-direction:column; gap:8px; }
+.row { display:flex; gap:8px; align-items:center; }
+.row.split { justify-content:space-between; }
+select, input[type="text"], input[type="number"], button {
+  padding:12px 10px; border-radius:10px; border:none; outline:none;
+  font-size:15px; background:rgba(255,255,255,0.04); color:#fff;
+  box-sizing:border-box; width:100%;
+}
+select { -webkit-appearance:none; appearance:none; }
+input::placeholder { color:rgba(255,255,255,0.6); }
+button {
+  background:var(--primary); color:#fff; cursor:pointer;
+  transition:background .18s; font-weight:600;
+}
+button:hover { background:var(--primary-dark); }
+button:active { transform:translateY(1px); }
+button.ghost { background:transparent; border:1px solid rgba(255,255,255,0.1); }
+.small-btn {
+  padding:8px 10px; border-radius:8px; font-size:16px; min-width:44px;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.customer-controls { display:flex; gap:6px; align-items:center; }
+.customer-select-wrap { display:flex; gap:6px; align-items:center; flex:1; }
+
+.summary {
+  display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; margin:12px 0;
+}
+.card {
+  flex:1; min-width:120px; background:var(--glass-2);
+  padding:10px; border-radius:10px; text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.25);
+}
+.card h3 { margin:0; font-size:13px; color:rgba(255,255,255,0.9); }
+.card span { display:block; margin-top:6px; font-weight:700; font-size:16px; }
+.balance.positive { color:#00e676; } .balance.negative { color:#ff1744; }
+
+.cust-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.cust-card {
+  flex:1; min-width:95px; padding:8px; border-radius:8px;
+  background:rgba(255,255,255,0.03); text-align:center;
+}
+
+.table-wrap {
+  width:100%; overflow:auto; border-radius:10px;
+  max-height:380px; border:1px solid rgba(255,255,255,0.06);
+  margin-top:10px;
+}
+table {
+  width:100%; border-collapse:collapse; min-width:640px; background:transparent;
+}
+th, td {
+  padding:10px 8px; text-align:center;
+  border-bottom:1px solid var(--muted-border);
+  font-size:13px; color:#fff;
+}
+th { position:sticky; top:0; background:rgba(0,0,0,0.45); z-index:1; font-size:12px; }
+.actions button { padding:6px 8px; border-radius:8px; font-size:13px; }
+.actions .del { background:#ff5252; }
+
+.controls {
+  display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+  justify-content:center; margin-top:10px;
+}
+#addBtn {
+  position:fixed; right:14px; bottom:14px; width:56px; height:56px;
+  border-radius:50%; border:none; background:var(--primary);
+  color:#fff; font-size:26px; box-shadow:0 8px 20px rgba(0,0,0,0.35);
+  cursor:pointer;
+}
+label { font-size:13px; margin-right:6px; }
+@media (min-width:700px){
+  form { flex-direction:row; flex-wrap:wrap; align-items:center; }
+  .form-group { flex:1; min-width:150px; }
+  .form-actions { flex:0 0 auto; }
+}
+</style>
+</head>
+<body>
+<div class="container" role="main">
+  <h1>Margi no હિસાબ</h1>
+
+  <!-- Ledger Entry Form -->
+  <form id="entryForm" autocomplete="off">
+    <div class="row">
+      <div class="customer-select-wrap">
+        <select id="customerSelect" required>
+          <option value="">Select Customer</option>
+        </select>
+        <div class="customer-controls">
+          <button type="button" id="addCustomerBtn" class="small-btn" title="Add customer">＋</button>
+          <button type="button" id="removeCustomerBtn" class="small-btn" title="Remove customer">🗑</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <input type="text" id="date" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" style="flex:1">
+      <select id="type" style="flex:1">
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <input type="text" id="category" placeholder="Category" style="flex:1">
+      <input type="text" id="description" placeholder="Description" style="flex:2">
+    </div>
+
+    <div class="row">
+      <input type="number" id="amount" placeholder="Amount ₹" min="0" step="0.01" style="flex:1">
+      <div class="form-actions">
+        <button type="submit" style="min-width:110px;padding:12px 14px">Add Entry</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Filters -->
+  <div class="row split" style="margin-top:8px">
+    <div style="display:flex;gap:8px;align-items:center">
+      <label for="monthSelect">📅</label>
+      <select id="monthSelect"></select>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <label for="customerFilter">👥</label>
+      <select id="customerFilter"><option value="">All Customers</option></select>
+    </div>
+    <div style="flex:1;">
+      <input id="searchBox" placeholder="Search category or description" style="width:100%">
+    </div>
+  </div>
+
+  <!-- Monthly Summary -->
+  <div class="summary" id="monthlySummary">
+    <div class="card"><h3>Total Income</h3><span id="totalIncome">₹0</span></div>
+    <div class="card"><h3>Total Expense</h3><span id="totalExpense">₹0</span></div>
+    <div class="card"><h3>Net Balance</h3><span id="netBalance" class="balance positive">₹0</span></div>
+  </div>
+
+  <!-- Customer Summary -->
+  <div class="cust-row">
+    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Customer</div><div id="custName" style="font-weight:700;margin-top:6px">All Customers</div></div>
+    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Income</div><div id="custIncome" style="font-weight:700;margin-top:6px">₹0</div></div>
+    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Expense</div><div id="custExpense" style="font-weight:700;margin-top:6px">₹0</div></div>
+    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Balance</div><div id="custNet" style="font-weight:700;margin-top:6px">₹0</div></div>
+  </div>
+
+  <!-- Actions -->
+  <div class="controls">
+    <button id="exportCSV" class="ghost">⬇ Export CSV (filtered)</button>
+    <button id="clearAll" class="ghost">⚠ Clear All</button>
+  </div>
+
+  <!-- Ledger Table -->
+  <div class="table-wrap">
+    <table id="ledgerTable">
+      <thead>
+        <tr>
+          <th>Date</th><th>Customer</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<button id="addBtn" title="Focus add entry">＋</button>
+
+<script>
+const $=s=>document.querySelector(s);
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function toMonthKey(date){if(!date)return'';const[y,m]=date.split('-');return`${y}-${m}`;}
+function toISO(ddmm){if(!ddmm)return'';const[d,m,y]=ddmm.split('-');return`${y}-${m}-${d}`;}
+function toDDMM(iso){if(!iso)return'';const[y,m,d]=iso.split('-');return`${d}-${m}-${y}`;}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+let entries=JSON.parse(localStorage.getItem('ledgerEntries_v2'))||[];
+let customers=JSON.parse(localStorage.getItem('ledgerCustomers'))||[];
+
+const tbody=$('#ledgerTable tbody'),monthSelect=$('#monthSelect'),
+customerFilter=$('#customerFilter'),customerSelect=$('#customerSelect'),
+addCustomerBtn=$('#addCustomerBtn'),removeCustomerBtn=$('#removeCustomerBtn'),
+searchBox=$('#searchBox'),totalIncomeEl=$('#totalIncome'),
+totalExpenseEl=$('#totalExpense'),netBalanceEl=$('#netBalance'),
+custNameEl=$('#custName'),custIncomeEl=$('#custIncome'),
+custExpenseEl=$('#custExpense'),custNetEl=$('#custNet'),
+exportBtn=$('#exportCSV'),clearAllBtn=$('#clearAll'),
+addFloatingBtn=$('#addBtn'),form=$('#entryForm'),dateInput=$('#date');
+
+function setToday(){
+  const n=new Date();
+  dateInput.value=`${String(n.getDate()).padStart(2,'0')}-${String(n.getMonth()+1).padStart(2,'0')}-${n.getFullYear()}`;
+}
+setToday();
+dateInput.addEventListener('input',e=>{
+  let v=e.target.value.replace(/\D/g,'').slice(0,8);
+  if(v.length>=5)v=v.replace(/^(\d{2})(\d{2})(\d{0,4}).*/,'$1-$2-$3');
+  else if(v.length>=3)v=v.replace(/^(\d{2})(\d{0,2}).*/,'$1-$2');
+  e.target.value=v;
+});
+
+// --- Add / Remove Customer ---
+addCustomerBtn.addEventListener('click',()=>{
+  const name=prompt("Enter new customer name:");
+  if(!name)return;
+  const clean=name.trim();
+  if(!clean)return alert("Customer name cannot be empty.");
+  if(customers.includes(clean))return alert("Customer already exists!");
+  customers.push(clean);
+  localStorage.setItem('ledgerCustomers',JSON.stringify(customers));
+  refreshCustomerDropdown();
+  customerSelect.value=clean;
+  customerFilter.value=clean;
+  alert(`Customer "${clean}" added.`);
+});
+removeCustomerBtn.addEventListener('click',()=>{
+  const selected=customerSelect.value;
+  if(!selected)return alert("Select a customer to remove.");
+  if(!confirm(`Remove "${selected}" and all their entries?`))return;
+  customers=customers.filter(c=>c!==selected);
+  entries=entries.filter(e=>e.customer!==selected);
+  localStorage.setItem('ledgerCustomers',JSON.stringify(customers));
+  localStorage.setItem('ledgerEntries_v2',JSON.stringify(entries));
+  refreshControls();renderTable();
+  alert(`Customer "${selected}" removed.`);
+});
+
+// --- UI Builders ---
+function refreshCustomerDropdown(){
+  customers=[...new Set(customers.map(c=>c.trim()).filter(Boolean))].sort();
+  customerSelect.innerHTML='<option value="">Select Customer</option>';
+  customerFilter.innerHTML='<option value="">All Customers</option>';
+  customers.forEach(c=>{
+    customerSelect.appendChild(new Option(c,c));
+    customerFilter.appendChild(new Option(c,c));
+  });
+}
+function refreshMonthOptions(){
+  const months=[...new Set(entries.map(e=>toMonthKey(e.date)).filter(Boolean))].sort().reverse();
+  monthSelect.innerHTML='';
+  if(months.length===0){
+    const n=new Date();const k=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;
+    const lbl=n.toLocaleString('default',{month:'long',year:'numeric'});
+    monthSelect.appendChild(new Option(lbl,k));
+  }else months.forEach(m=>{
+    const[y,mo]=m.split('-');
+    const lbl=new Date(y,mo-1).toLocaleString('default',{month:'long',year:'numeric'});
+    monthSelect.appendChild(new Option(lbl,m));
+  });
+}
+function refreshControls(){refreshCustomerDropdown();refreshMonthOptions();}
+
+// --- Form Submission ---
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const customer=customerSelect.value.trim();
+  const date=toISO($('#date').value.trim());
+  const type=$('#type').value;
+  const category=$('#category').value.trim();
+  const description=$('#description').value.trim();
+  const amount=parseFloat($('#amount').value);
+  if(!customer||!date||!category||!description||isNaN(amount))return alert("Please fill all fields.");
+  entries.push({id:uid(),customer,date,type,category,description,amount});
+  localStorage.setItem('ledgerEntries_v2',JSON.stringify(entries));
+  renderTable();form.reset();setToday();
+});
+
+// --- Render Table & Summary ---
+function renderTable(){
+  tbody.innerHTML='';
+  const selMonth=monthSelect.value||toMonthKey(new Date().toISOString().slice(0,10));
+  const selCustomer=customerFilter.value;
+  const q=(searchBox.value||'').toLowerCase();
+  let filtered=entries.filter(e=>toMonthKey(e.date)===selMonth);
+  if(selCustomer)filtered=filtered.filter(e=>e.customer===selCustomer);
+  if(q)filtered=filtered.filter(e=>(e.category+' '+e.description+' '+e.customer).toLowerCase().includes(q));
+  filtered.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  filtered.forEach(e=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>${toDDMM(e.date)}</td>
+      <td>${escapeHtml(e.customer)}</td>
+      <td>${escapeHtml(e.type)}</td>
+      <td>${escapeHtml(e.category)}</td>
+      <td style="text-align:left;padding-left:10px">${escapeHtml(e.description)}</td>
+      <td>${Number(e.amount).toLocaleString('en-IN',{minimumFractionDigits:2})}</td>
+      <td class="actions"><button class="del" onclick="deleteEntry('${e.id}')">Delete</button></td>`;
+    tbody.appendChild(tr);
+  });
+  updateSummary(filtered);
+  updateCustomerSummary(selMonth,selCustomer);
+  localStorage.setItem('ledgerEntries_v2',JSON.stringify(entries));
+}
+function updateSummary(list){
+  let inc=0,exp=0;list.forEach(e=>{const n=+e.amount||0;e.type==='Income'?inc+=n:exp+=n;});
+  totalIncomeEl.textContent=`₹${inc.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  totalExpenseEl.textContent=`₹${exp.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  const net=inc-exp;netBalanceEl.textContent=`₹${net.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  netBalanceEl.className='balance '+(net>=0?'positive':'negative');
+}
+function updateCustomerSummary(monthKey,customer){
+  const selMonth=monthKey||monthSelect.value;
+  const selCustomer=customer||customerFilter.value;
+  let list=entries.filter(e=>toMonthKey(e.date)===selMonth);
+  if(selCustomer)list=list.filter(e=>e.customer===selCustomer);
+  let inc=0,exp=0;
+  list.forEach(e=>{
+    const n=+e.amount||0;
+    if(e.type==='Income') inc+=n;
+    else exp+=n;
+  });
+  const net = inc - exp;
+  custNameEl.textContent = selCustomer || 'All Customers';
+  custIncomeEl.textContent = `₹${inc.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  custExpenseEl.textContent = `₹${exp.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  custNetEl.textContent = `₹${net.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  custNetEl.style.color = net >= 0 ? '#00e676' : '#ff1744';
+}
+
+// --- Delete Entry ---
+window.deleteEntry = function(id){
+  if(!confirm("Delete this entry?")) return;
+  entries = entries.filter(e => e.id !== id);
+  localStorage.setItem('ledgerEntries_v2', JSON.stringify(entries));
+  renderTable();
+};
+
+// --- Export CSV ---
+exportBtn.addEventListener('click', ()=>{
+  const selMonth = monthSelect.value;
+  const selCustomer = customerFilter.value;
+  const q = (searchBox.value||'').toLowerCase();
+  let filtered = entries.filter(e=>toMonthKey(e.date)===selMonth);
+  if(selCustomer) filtered = filtered.filter(e=>e.customer===selCustomer);
+  if(q) filtered = filtered.filter(e=>(e.category+' '+e.description+' '+e.customer).toLowerCase().includes(q));
+
+  const rows = [
+    ['Date','Customer','Type','Category','Description','Amount'],
+    ...filtered.map(e=>[toDDMM(e.date), e.customer, e.type, e.category, e.description, e.amount])
+  ];
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Ledger_${selMonth}_${selCustomer||'All'}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// --- Clear All Data ---
+clearAllBtn.addEventListener('click', ()=>{
+  if(!confirm("⚠ Are you sure you want to clear all data?")) return;
+  localStorage.removeItem('ledgerEntries_v2');
+  localStorage.removeItem('ledgerCustomers');
+  entries = [];
+  customers = [];
+  refreshControls();
+  renderTable();
+  alert("All data cleared.");
+});
+
+// --- Search, Filters, Floating Add Button ---
+searchBox.addEventListener('input', renderTable);
+monthSelect.addEventListener('change', renderTable);
+customerFilter.addEventListener('change', renderTable);
+addFloatingBtn.addEventListener('click', ()=> $('#category').focus());
+
+// --- Initialize ---
+refreshControls();
+renderTable();
+</script>
+</body>
+</html>
