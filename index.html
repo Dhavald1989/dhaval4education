@@ -1,8 +1,8 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 <title>Margi no હિસાબ (Mobile)</title>
 <style>
 :root {
@@ -22,18 +22,19 @@ body::before {
   background:rgba(0,0,0,.55); backdrop-filter:blur(6px); z-index:-1;
 }
 .container {
-  max-width:720px; margin:12px auto; padding:14px;
+  max-width:720px; margin:10px auto; padding:14px;
   border-radius:12px; background:var(--glass);
   backdrop-filter:blur(8px); box-shadow:0 6px 24px rgba(0,0,0,.45);
 }
-h1 { margin:4px 0 12px; text-align:center; font-size:18px; letter-spacing:0.5px; }
-form { display:flex; flex-direction:column; gap:8px; }
-.row { display:flex; gap:8px; align-items:center; }
-.row.split { justify-content:space-between; }
+h1 {
+  margin:4px 0 14px; text-align:center; font-size:18px; letter-spacing:0.5px;
+}
+form { display:flex; flex-direction:column; gap:10px; }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 select, input[type="text"], input[type="number"], button {
-  padding:12px 10px; border-radius:10px; border:none; outline:none;
-  font-size:15px; background:rgba(255,255,255,0.04); color:#fff;
-  box-sizing:border-box; width:100%;
+  padding:14px 12px; border-radius:10px; border:none; outline:none;
+  font-size:16px; background:rgba(255,255,255,0.06); color:#fff;
+  box-sizing:border-box; width:100%; min-height:44px;
 }
 select { -webkit-appearance:none; appearance:none; }
 input::placeholder { color:rgba(255,255,255,0.6); }
@@ -43,19 +44,23 @@ button {
 }
 button:hover { background:var(--primary-dark); }
 button:active { transform:translateY(1px); }
-button.ghost { background:transparent; border:1px solid rgba(255,255,255,0.1); }
+button.ghost {
+  background:transparent; border:1px solid rgba(255,255,255,0.1);
+}
 .small-btn {
-  padding:8px 10px; border-radius:8px; font-size:16px; min-width:44px;
-  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 12px; border-radius:8px; font-size:18px;
+  min-width:46px; display:inline-flex; align-items:center; justify-content:center;
 }
 .customer-controls { display:flex; gap:6px; align-items:center; }
 .customer-select-wrap { display:flex; gap:6px; align-items:center; flex:1; }
 
 .summary {
-  display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; margin:12px 0;
+  display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; margin:14px 0;
+  position:sticky; top:0; z-index:5; background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(6px); padding:8px; border-radius:10px;
 }
 .card {
-  flex:1; min-width:120px; background:var(--glass-2);
+  flex:1; min-width:100px; background:var(--glass-2);
   padding:10px; border-radius:10px; text-align:center;
   box-shadow:0 3px 10px rgba(0,0,0,0.25);
 }
@@ -65,24 +70,24 @@ button.ghost { background:transparent; border:1px solid rgba(255,255,255,0.1); }
 
 .cust-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
 .cust-card {
-  flex:1; min-width:95px; padding:8px; border-radius:8px;
-  background:rgba(255,255,255,0.03); text-align:center;
+  flex:1; min-width:85px; padding:8px; border-radius:8px;
+  background:rgba(255,255,255,0.03); text-align:center; font-size:13px;
 }
 
 .table-wrap {
   width:100%; overflow:auto; border-radius:10px;
   max-height:380px; border:1px solid rgba(255,255,255,0.06);
-  margin-top:10px;
+  margin-top:12px; -webkit-overflow-scrolling:touch;
 }
 table {
   width:100%; border-collapse:collapse; min-width:640px; background:transparent;
 }
 th, td {
-  padding:10px 8px; text-align:center;
+  padding:8px 4px; text-align:center;
   border-bottom:1px solid var(--muted-border);
-  font-size:13px; color:#fff;
+  font-size:12px; color:#fff;
 }
-th { position:sticky; top:0; background:rgba(0,0,0,0.45); z-index:1; font-size:12px; }
+th { position:sticky; top:0; background:rgba(0,0,0,0.45); z-index:1; }
 .actions button { padding:6px 8px; border-radius:8px; font-size:13px; }
 .actions .del { background:#ff5252; }
 
@@ -90,17 +95,12 @@ th { position:sticky; top:0; background:rgba(0,0,0,0.45); z-index:1; font-size:1
   display:flex; gap:8px; flex-wrap:wrap; align-items:center;
   justify-content:center; margin-top:10px;
 }
-#addBtn {
-  position:fixed; right:14px; bottom:14px; width:56px; height:56px;
-  border-radius:50%; border:none; background:var(--primary);
-  color:#fff; font-size:26px; box-shadow:0 8px 20px rgba(0,0,0,0.35);
-  cursor:pointer;
-}
 label { font-size:13px; margin-right:6px; }
-@media (min-width:700px){
-  form { flex-direction:row; flex-wrap:wrap; align-items:center; }
-  .form-group { flex:1; min-width:150px; }
-  .form-actions { flex:0 0 auto; }
+
+@media (max-width:480px) {
+  .row { flex-direction:column; align-items:stretch; }
+  select, input, button { width:100%; }
+  h1 { font-size:16px; }
 }
 </style>
 </head>
@@ -108,7 +108,6 @@ label { font-size:13px; margin-right:6px; }
 <div class="container" role="main">
   <h1>Margi no હિસાબ</h1>
 
-  <!-- Ledger Entry Form -->
   <form id="entryForm" autocomplete="off">
     <div class="row">
       <div class="customer-select-wrap">
@@ -137,62 +136,51 @@ label { font-size:13px; margin-right:6px; }
 
     <div class="row">
       <input type="number" id="amount" placeholder="Amount ₹" min="0" step="0.01" style="flex:1">
-      <div class="form-actions">
-        <button type="submit" style="min-width:110px;padding:12px 14px">Add Entry</button>
-      </div>
+      <button type="submit" style="min-width:120px;">Add Entry</button>
     </div>
   </form>
 
-  <!-- Filters -->
-  <div class="row split" style="margin-top:8px">
-    <div style="display:flex;gap:8px;align-items:center">
+  <div class="row" style="margin-top:10px; flex-wrap:wrap;">
+    <div style="display:flex;gap:6px;align-items:center;flex:1;">
       <label for="monthSelect">📅</label>
-      <select id="monthSelect"></select>
+      <select id="monthSelect" style="flex:1;"></select>
     </div>
-    <div style="display:flex;gap:8px;align-items:center">
+    <div style="display:flex;gap:6px;align-items:center;flex:1;">
       <label for="customerFilter">👥</label>
-      <select id="customerFilter"><option value="">All Customers</option></select>
+      <select id="customerFilter" style="flex:1;"><option value="">All Customers</option></select>
     </div>
-    <div style="flex:1;">
-      <input id="searchBox" placeholder="Search category or description" style="width:100%">
+    <div style="flex:1 1 100%;">
+      <input id="searchBox" placeholder="Search category or description" style="width:100%;margin-top:6px;">
     </div>
   </div>
 
-  <!-- Monthly Summary -->
   <div class="summary" id="monthlySummary">
     <div class="card"><h3>Total Income</h3><span id="totalIncome">₹0</span></div>
     <div class="card"><h3>Total Expense</h3><span id="totalExpense">₹0</span></div>
     <div class="card"><h3>Net Balance</h3><span id="netBalance" class="balance positive">₹0</span></div>
   </div>
 
-  <!-- Customer Summary -->
   <div class="cust-row">
-    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Customer</div><div id="custName" style="font-weight:700;margin-top:6px">All Customers</div></div>
-    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Income</div><div id="custIncome" style="font-weight:700;margin-top:6px">₹0</div></div>
-    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Expense</div><div id="custExpense" style="font-weight:700;margin-top:6px">₹0</div></div>
-    <div class="cust-card"><div style="font-size:12px;color:rgba(255,255,255,0.8)">Balance</div><div id="custNet" style="font-weight:700;margin-top:6px">₹0</div></div>
+    <div class="cust-card"><div>Customer</div><div id="custName" style="font-weight:700;margin-top:4px;">All</div></div>
+    <div class="cust-card"><div>Income</div><div id="custIncome" style="font-weight:700;margin-top:4px;">₹0</div></div>
+    <div class="cust-card"><div>Expense</div><div id="custExpense" style="font-weight:700;margin-top:4px;">₹0</div></div>
+    <div class="cust-card"><div>Balance</div><div id="custNet" style="font-weight:700;margin-top:4px;">₹0</div></div>
   </div>
 
-  <!-- Actions -->
   <div class="controls">
-    <button id="exportCSV" class="ghost">⬇ Export CSV (filtered)</button>
-    <button id="clearAll" class="ghost">⚠ Clear All</button>
+    <button id="exportCSV" class="ghost"> Export CSV</button>
+    <button id="clearAll" class="ghost">🧹 Clear All</button>
   </div>
 
-  <!-- Ledger Table -->
   <div class="table-wrap">
     <table id="ledgerTable">
       <thead>
-        <tr>
-          <th>Date</th><th>Customer</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th>
-        </tr>
+        <tr><th>Date</th><th>Customer</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr>
       </thead>
       <tbody></tbody>
     </table>
   </div>
 </div>
-
-<button id="addBtn" title="Focus add entry">＋</button>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -205,15 +193,24 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 let entries=JSON.parse(localStorage.getItem('ledgerEntries_v2'))||[];
 let customers=JSON.parse(localStorage.getItem('ledgerCustomers'))||[];
 
-const tbody=$('#ledgerTable tbody'),monthSelect=$('#monthSelect'),
-customerFilter=$('#customerFilter'),customerSelect=$('#customerSelect'),
-addCustomerBtn=$('#addCustomerBtn'),removeCustomerBtn=$('#removeCustomerBtn'),
-searchBox=$('#searchBox'),totalIncomeEl=$('#totalIncome'),
-totalExpenseEl=$('#totalExpense'),netBalanceEl=$('#netBalance'),
-custNameEl=$('#custName'),custIncomeEl=$('#custIncome'),
-custExpenseEl=$('#custExpense'),custNetEl=$('#custNet'),
-exportBtn=$('#exportCSV'),clearAllBtn=$('#clearAll'),
-addFloatingBtn=$('#addBtn'),form=$('#entryForm'),dateInput=$('#date');
+const tbody=$('#ledgerTable tbody'),
+monthSelect=$('#monthSelect'),
+customerFilter=$('#customerFilter'),
+customerSelect=$('#customerSelect'),
+addCustomerBtn=$('#addCustomerBtn'),
+removeCustomerBtn=$('#removeCustomerBtn'),
+searchBox=$('#searchBox'),
+totalIncomeEl=$('#totalIncome'),
+totalExpenseEl=$('#totalExpense'),
+netBalanceEl=$('#netBalance'),
+custNameEl=$('#custName'),
+custIncomeEl=$('#custIncome'),
+custExpenseEl=$('#custExpense'),
+custNetEl=$('#custNet'),
+exportBtn=$('#exportCSV'),
+clearAllBtn=$('#clearAll'),
+form=$('#entryForm'),
+dateInput=$('#date');
 
 function setToday(){
   const n=new Date();
@@ -227,7 +224,6 @@ dateInput.addEventListener('input',e=>{
   e.target.value=v;
 });
 
-// --- Add / Remove Customer ---
 addCustomerBtn.addEventListener('click',()=>{
   const name=prompt("Enter new customer name:");
   if(!name)return;
@@ -253,7 +249,6 @@ removeCustomerBtn.addEventListener('click',()=>{
   alert(`Customer "${selected}" removed.`);
 });
 
-// --- UI Builders ---
 function refreshCustomerDropdown(){
   customers=[...new Set(customers.map(c=>c.trim()).filter(Boolean))].sort();
   customerSelect.innerHTML='<option value="">Select Customer</option>';
@@ -278,7 +273,6 @@ function refreshMonthOptions(){
 }
 function refreshControls(){refreshCustomerDropdown();refreshMonthOptions();}
 
-// --- Form Submission ---
 form.addEventListener('submit',e=>{
   e.preventDefault();
   const customer=customerSelect.value.trim();
@@ -290,10 +284,12 @@ form.addEventListener('submit',e=>{
   if(!customer||!date||!category||!description||isNaN(amount))return alert("Please fill all fields.");
   entries.push({id:uid(),customer,date,type,category,description,amount});
   localStorage.setItem('ledgerEntries_v2',JSON.stringify(entries));
-  renderTable();form.reset();setToday();
+  renderTable();
+  form.reset();
+  setToday();
+  $('#category').focus(); // focus for fast data entry
 });
 
-// --- Render Table & Summary ---
 function renderTable(){
   tbody.innerHTML='';
   const selMonth=monthSelect.value||toMonthKey(new Date().toISOString().slice(0,10));
@@ -342,43 +338,36 @@ function updateCustomerSummary(monthKey,customer){
   custIncomeEl.textContent = `₹${inc.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
   custExpenseEl.textContent = `₹${exp.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
   custNetEl.textContent = `₹${net.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
-  custNetEl.style.color = net >= 0 ? '#00e676' : '#ff1744';
+  custNetEl.className = 'balance ' + (net >= 0 ? 'positive' : 'negative');
 }
 
-// --- Delete Entry ---
-window.deleteEntry = function(id){
-  if(!confirm("Delete this entry?")) return;
+window.deleteEntry = function(id) {
+  if (!confirm("Delete this entry?")) return;
   entries = entries.filter(e => e.id !== id);
   localStorage.setItem('ledgerEntries_v2', JSON.stringify(entries));
   renderTable();
 };
 
 // --- Export CSV ---
-exportBtn.addEventListener('click', ()=>{
-  const selMonth = monthSelect.value;
-  const selCustomer = customerFilter.value;
-  const q = (searchBox.value||'').toLowerCase();
-  let filtered = entries.filter(e=>toMonthKey(e.date)===selMonth);
-  if(selCustomer) filtered = filtered.filter(e=>e.customer===selCustomer);
-  if(q) filtered = filtered.filter(e=>(e.category+' '+e.description+' '+e.customer).toLowerCase().includes(q));
-
-  const rows = [
-    ['Date','Customer','Type','Category','Description','Amount'],
-    ...filtered.map(e=>[toDDMM(e.date), e.customer, e.type, e.category, e.description, e.amount])
-  ];
-  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+exportBtn.addEventListener('click', () => {
+  if (entries.length === 0) return alert("No data to export!");
+  const header = ["Date","Customer","Type","Category","Description","Amount"];
+  const rows = entries.map(e => [toDDMM(e.date), e.customer, e.type, e.category, e.description, e.amount]);
+  const csv = [header.join(","), ...rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))].join("\n");
+  const blob = new Blob([csv], {type:"text/csv"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `Ledger_${selMonth}_${selCustomer||'All'}.csv`;
+  a.download = `Margi_no_Hisab_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
   URL.revokeObjectURL(url);
 });
 
-// --- Clear All Data ---
-clearAllBtn.addEventListener('click', ()=>{
-  if(!confirm("⚠ Are you sure you want to clear all data?")) return;
+// --- Clear All ---
+clearAllBtn.addEventListener('click', () => {
+  if (!confirm("⚠ This will delete ALL entries and customers. Continue?")) return;
   localStorage.removeItem('ledgerEntries_v2');
   localStorage.removeItem('ledgerCustomers');
   entries = [];
@@ -388,13 +377,12 @@ clearAllBtn.addEventListener('click', ()=>{
   alert("All data cleared.");
 });
 
-// --- Search, Filters, Floating Add Button ---
-searchBox.addEventListener('input', renderTable);
+// --- Filters & search ---
 monthSelect.addEventListener('change', renderTable);
 customerFilter.addEventListener('change', renderTable);
-addFloatingBtn.addEventListener('click', ()=> $('#category').focus());
+searchBox.addEventListener('input', () => renderTable());
 
-// --- Initialize ---
+// --- Init ---
 refreshControls();
 renderTable();
 </script>
